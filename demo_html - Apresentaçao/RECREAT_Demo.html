@@ -1,0 +1,3063 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECREAT - Demonstração</title>
+<style>
+:root{
+  --fundo:#FDF7F0;--fundoAlt:#F7ECE0;--sup:#fff;--tinta:#20160E;--tintaMedia:#5C4B3D;--tintaFraca:#8B7967;
+  --marca:#F2701E;--marcaEscura:#C8560F;--marcaFraca:#FFE7D5;--contorno:#EDDFD0;--contornoForte:#DCC7B0;
+  --ok:#1E8E5A;--okFraco:#DEF2E8;--aviso:#A9741A;--avisoFraco:#FBEFD6;--erro:#C0392B;--erroFraco:#FAE3E0;--info:#2C6E9B;--infoFraco:#DFEDF7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#2A1B12;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta)}
+body{display:flex;flex-direction:column;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+/* ---------- barra da demonstracao ---------- */
+.topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:#1A100A;color:#fff;border-bottom:1px solid #3a2616}
+.topo b{font-size:18px;letter-spacing:-.3px}.topo small{color:#c9b8a6}
+.topo .esp{flex:1}
+.topo button{background:#3a2616;border:1px solid #5b3b22;color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;font-size:13px}
+.topo button.on{background:var(--marca);border-color:var(--marca)}
+.topo button:hover{filter:brightness(1.15)}
+details.roteiro{position:absolute;z-index:50;top:52px;right:16px;background:#fff;color:var(--tinta);border-radius:14px;padding:10px 14px;max-width:360px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:13px}
+details.roteiro summary{cursor:pointer;font-weight:800;color:var(--marcaEscura)}
+details.roteiro ol{margin:8px 0 0;padding-left:20px;line-height:1.45}
+/* ---------- palco e celulares ---------- */
+.area{flex:1;overflow:hidden;position:relative}
+.palco{display:flex;gap:46px;justify-content:center;align-items:flex-start;position:absolute;left:50%;top:14px;transform-origin:top center;width:max-content}
+.cel{width:410px;flex:none}
+.cel h4{margin:0 0 8px;text-align:center;color:#e8d6c3;font-size:14px;letter-spacing:.4px}
+.phone{width:410px;height:864px;background:#0d0d0d;border-radius:54px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.55),inset 0 0 0 2px #333}
+.scr{background:var(--fundo);border-radius:44px;overflow:hidden;position:relative;display:flex;flex-direction:column;height:100%}
+.sb{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:12px;font-weight:700;color:var(--tinta)}
+.sb .ilha{position:absolute;left:50%;top:8px;width:92px;height:22px;border-radius:14px;background:#0d0d0d;transform:translateX(-50%)}
+.cab{display:flex;align-items:center;gap:10px;padding:6px 14px 8px;flex:none}
+.cab b{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.cab .vol{width:34px;height:34px;border:0;background:none;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
+.corpo{flex:1;overflow-y:auto;padding:14px 16px 20px;scrollbar-width:none}
+.corpo::-webkit-scrollbar{display:none}
+.abas{display:flex;height:64px;flex:none;background:#fff;border-top:1px solid var(--contorno);padding-bottom:6px}
+.aba{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--tintaFraca);cursor:pointer;position:relative}
+.aba.on{color:var(--marcaEscura)}
+.aba .ponto{position:absolute;top:6px;left:calc(50% + 8px);min-width:17px;height:17px;border-radius:9px;background:var(--marca);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.p{width:16px;height:16px}.ic.g{width:20px;height:20px}
+.sino{position:absolute;left:12px;right:12px;bottom:80px;z-index:20;background:#20160E;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:600;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:sobe .25s}
+@keyframes sobe{from{transform:translateY(12px);opacity:0}}
+/* ---------- tipografia ---------- */
+.tit{font-size:26px;font-weight:800;letter-spacing:-.6px;margin:2px 0 2px}
+.sub{font-size:13px;color:var(--tintaFraca);margin-bottom:14px}
+.eti{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--tintaFraca);margin:18px 0 8px}
+.corpo-t{font-size:15px;color:var(--tintaMedia);line-height:1.4}
+.peq{font-size:13px;color:var(--tintaFraca)}
+.preco{font-size:17px;font-weight:800;color:var(--marcaEscura);letter-spacing:-.4px}
+/* ---------- componentes ---------- */
+.cartao{background:#fff;border:1px solid var(--contorno);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 8px rgba(58,36,21,.06)}
+.cartao.clic{cursor:pointer}
+.linha{display:flex;align-items:center;gap:10px}
+.linha.top{align-items:flex-start}
+.fx{flex:1;min-width:0}
+.btn{min-height:50px;border-radius:12px;border:1.5px solid transparent;background:var(--marca);color:#fff;font-weight:700;font-size:16px;letter-spacing:-.2px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:8px}
+.btn:active{opacity:.85;transform:scale(.99)}
+.btn.contorno{background:transparent;border-color:var(--marca);color:var(--marcaEscura)}
+.btn.suave{background:var(--marcaFraca);color:var(--tinta)}
+.btn.perigo{background:var(--erro)}
+.btn.plano{background:transparent;color:var(--marcaEscura);min-height:40px}
+.btn.sm{min-height:38px;font-size:13.5px;border-radius:8px;width:auto;padding:0 12px;margin-top:0}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.c-pendente{background:var(--avisoFraco);color:var(--aviso)}.c-aceito{background:var(--infoFraco);color:var(--info)}
+.c-em_preparo{background:var(--marcaFraca);color:var(--marcaEscura)}.c-pronto{background:var(--okFraco);color:var(--ok)}
+.c-retirado{background:#E8E2DA;color:var(--tintaMedia)}.c-cancelado,.c-recusado{background:var(--erroFraco);color:var(--erro)}
+.c-azul{background:var(--infoFraco);color:var(--info)}.c-amarelo{background:var(--avisoFraco);color:#8a5a00}.c-verde{background:var(--okFraco);color:var(--ok)}
+.c-ok{background:var(--okFraco);color:var(--ok)}.c-fraco{background:var(--fundoAlt);color:var(--tintaMedia)}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--marcaFraca);border:1px solid var(--contorno);color:var(--marcaEscura);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.avatar.m{width:42px;height:42px;font-size:15px}.avatar.g{width:84px;height:84px;font-size:28px}
+.est{color:#E8A317;letter-spacing:1px;font-size:15px}
+input.in,textarea.in,select.in{width:100%;background:#fff;border:1px solid var(--contorno);border-radius:12px;padding:13px 14px;font-size:15px;outline:none}
+input.in:focus,textarea.in:focus{border-color:var(--marca)}
+textarea.in{min-height:78px;resize:none}
+.rot{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--tintaFraca);margin:14px 0 6px}
+.busca{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--contorno);border-radius:14px;padding:0 14px;margin-bottom:12px}
+.busca input{border:0;outline:0;background:none;padding:14px 0;flex:1;font-size:15px}
+.faixa{background:var(--marcaFraca);border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:14px}
+.faixa .bol{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--marcaEscura)}
+.abasel{display:flex;gap:8px;margin:12px 0}
+.abasel button,.fil button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;background:var(--fundoAlt);color:var(--tintaMedia);cursor:pointer;flex:1}
+.fil{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.fil button{flex:none;border-radius:999px}
+.abasel button.on,.fil button.on{background:var(--marca);color:#fff}
+.prod{display:flex;gap:12px;align-items:center}
+.prod .foto{width:60px;height:60px;border-radius:12px;background:var(--fundoAlt);display:flex;align-items:center;justify-content:center;color:var(--contornoForte);flex:none}
+.mais{width:36px;height:36px;border-radius:50%;background:var(--marca);color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.qtd{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--contorno);border-radius:999px;padding:3px}
+.qtd button{width:28px;height:28px;border-radius:50%;border:0;background:var(--fundoAlt);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--marcaEscura)}
+.barra{flex:none;background:#fff;border-top:1px solid var(--contorno);padding:12px 16px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 -3px 8px rgba(58,36,21,.06)}
+.barra .btn{margin:0}
+.barra .t{font-size:10px;letter-spacing:1.2px;font-weight:700;color:var(--tintaFraca);text-transform:uppercase}
+.vazio{text-align:center;padding:36px 20px;color:var(--tintaMedia)}
+.vazio .bol{width:60px;height:60px;border-radius:50%;background:var(--marcaFraca);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--marcaEscura)}
+.vazio b{display:block;color:var(--tinta);font-size:16px;margin-bottom:4px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.dias::-webkit-scrollbar{display:none}
+.dia{border:1px solid var(--contorno);background:#fff;border-radius:10px;padding:9px 14px;font-weight:700;color:var(--tintaMedia);cursor:pointer;white-space:nowrap}
+.dia.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.hor{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.hor button{border:1px solid var(--contorno);background:#fff;border-radius:10px;padding:9px 0;font-weight:700;color:var(--tintaMedia);cursor:pointer}
+.hor button.on{background:var(--marca);border-color:var(--marca);color:#fff}
+.forma{display:flex;gap:12px;align-items:center;border:1.5px solid var(--contorno);background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.forma.on{border-color:var(--marca);background:var(--marcaFraca)}
+.forma .bol{width:38px;height:38px;border-radius:10px;background:var(--fundoAlt);display:flex;align-items:center;justify-content:center;color:var(--marcaEscura)}
+.radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--contornoForte);flex:none}.forma.on .radio{border-color:var(--marca);background:radial-gradient(var(--marca) 45%,transparent 50%)}
+.aviso{background:var(--fundoAlt);border-radius:12px;padding:11px 13px;font-size:12.5px;color:var(--tintaMedia);display:flex;gap:9px;margin-top:10px;line-height:1.4}
+.sel{background:var(--marcaFraca);color:var(--marcaEscura);border-radius:12px;padding:11px 13px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.tl{display:flex;justify-content:space-between;margin:16px 0 8px}
+.tl div{flex:1;text-align:center;font-size:10.5px;font-weight:700;color:var(--tintaFraca);position:relative}
+.tl div i{display:flex;width:30px;height:30px;border-radius:50%;margin:0 auto 5px;align-items:center;justify-content:center;background:var(--fundoAlt);border:1px solid var(--contorno);position:relative;z-index:2;font-style:normal;color:var(--tintaFraca)}
+.tl div.ok i{background:var(--marca);border-color:var(--marca);color:#fff}.tl div.ok{color:var(--tinta)}
+.tl div::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:2px;background:var(--contorno);z-index:1}
+.tl div:first-child::before{display:none}.tl div.ok::before{background:var(--marca)}
+.ban{border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.ban small{display:block;font-size:11px;letter-spacing:1.2px;font-weight:800;opacity:.8}.ban b{font-size:22px;display:block;margin:2px 0}
+.kv{display:flex;gap:10px;padding:6px 0;font-size:13.5px;align-items:flex-start}.kv span:first-child{color:var(--tintaFraca);width:92px;flex:none;display:flex;gap:6px;align-items:center}.kv span:last-child{flex:1;font-weight:600}
+.item{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px}.item .q{background:var(--marcaFraca);color:var(--marcaEscura);font-weight:800;border-radius:8px;min-width:28px;text-align:center;padding:3px 0}
+.tot{display:flex;justify-content:space-between;border-top:1px solid var(--contorno);margin-top:6px;padding-top:10px;font-weight:800}
+.tot span:last-child{color:var(--marcaEscura);font-size:17px}
+.qr{background:#fff;border:1px solid var(--contorno);border-radius:18px;padding:14px;width:fit-content;margin:6px auto 8px}
+.qr svg{display:block;width:210px;height:210px}
+.seg{display:flex;background:var(--fundoAlt);border-radius:14px 14px 0 0;padding:8px;gap:8px}
+.seg button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:800;background:#fff;color:var(--tinta);cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}
+.seg button.on{background:var(--marca);color:#fff}
+.pixbox{background:#fff;border:1px solid var(--contorno);border-top:0;border-radius:0 0 18px 18px;padding:14px;margin-bottom:12px}
+.chave{background:var(--fundoAlt);border-radius:12px;padding:13px;display:flex;justify-content:space-between;align-items:center;font-weight:600;gap:8px;word-break:break-all}
+.pass{display:flex;gap:10px;margin:8px 0;font-size:13.5px;color:var(--tintaMedia);align-items:flex-start}.pass i{width:24px;height:24px;border-radius:50%;background:var(--marcaFraca);color:var(--marcaEscura);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:12px}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bal{max-width:82%;border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.35}
+.bal.meu{align-self:flex-end;background:var(--marca);color:#fff;border-top-right-radius:4px}
+.bal.dele{align-self:flex-start;background:#fff;border:1px solid var(--contorno);border-top-left-radius:4px}
+.bal small{display:block;font-size:10.5px;opacity:.7;margin-top:3px;text-align:right}.bal .au{font-weight:800;font-size:11.5px;color:var(--marcaEscura);display:block;margin-bottom:2px}
+.comp{background:#fff;color:var(--tinta);border-radius:12px;padding:10px;margin-top:6px;width:190px;font-size:12px}
+.comp b{display:block;color:var(--ok);margin-bottom:4px}
+.msgbar{flex:none;display:flex;gap:8px;align-items:flex-end;padding:10px 12px 14px;background:#fff;border-top:1px solid var(--contorno)}
+.msgbar .anx,.msgbar .env{width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.msgbar .anx{background:var(--marcaFraca);color:var(--marcaEscura)}.msgbar .env{background:var(--marca);color:#fff}
+.msgbar input{flex:1;background:var(--fundoAlt);border:0;border-radius:20px;padding:11px 14px;outline:0}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--contorno);border-radius:16px;padding:12px}.stat.dest{background:var(--marca);color:#fff;border-color:var(--marca)}
+.stat b{display:block;font-size:22px;font-weight:800;margin:6px 0 2px}.stat small{font-size:10.5px;letter-spacing:1.2px;font-weight:700;opacity:.75;text-transform:uppercase}
+.cart-t{display:flex;justify-content:space-between;align-items:flex-start}
+.listra{border-left:5px solid var(--contornoForte)}.listra.azul{border-left-color:var(--info)}.listra.amarelo{border-left-color:#E0A800}.listra.verde{border-left-color:var(--ok)}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--contornoForte);position:relative;cursor:pointer;flex:none;border:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.sw.on{background:#1E9E86}.sw.on::after{left:21px}
+.logo{width:68px;height:68px;border-radius:20px;background:var(--marca);display:flex;align-items:center;justify-content:center;color:#fff;margin:0 auto 12px}
+.mapa{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--contorno);background:#F2EEE6;height:470px}
+.mapa svg.fundo{position:absolute;inset:0;width:100%;height:100%}
+.pino{position:absolute;width:34px;height:34px;transform:translate(-50%,-100%);cursor:pointer;color:var(--marca);filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.pop{position:absolute;z-index:5;background:#fff;border-radius:14px;padding:12px 14px;width:200px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:translate(-50%,-125%)}
+.rodape-demo{text-align:center;color:#a8947f;font-size:12px;padding:6px 0 10px}
+@media (max-width:820px){.topo .esp{display:none}}
+</style>
+</head>
+<body>
+<div class="topo">
+  <b>RECREAT</b><small>Demonstração interativa (protótipo em HTML)</small>
+  <span class="esp"></span>
+  <button id="m2" class="on">2 celulares</button>
+  <button id="m1">Só cliente</button>
+  <button id="m3">Só vendedor</button>
+  <button id="rst">Reiniciar demo</button>
+</div>
+<details class="roteiro">
+  <summary>Roteiro da apresentação</summary>
+  <ol>
+    <li><b>Cliente (Ana):</b> abra o <i>Mapa</i> ou o <i>Início</i> e entre no “Ponto da Carla”.</li>
+    <li>Adicione salgados com o “+” e abra o <i>Carrinho</i>.</li>
+    <li><i>Escolher horário</i>, selecione dia e hora e “Pagar agora com Pix”.</li>
+    <li>No QR Code, toque em <i>Enviar comprovante</i>.</li>
+    <li><b>Vendedor (Carla):</b> o pedido aparece no <i>Painel</i>. Abra e <i>Aceite</i>.</li>
+    <li><i>Confirmar que o Pix caiu</i> e avance: preparo → pronto → retirou.</li>
+    <li>Volte à Ana: <i>Pedidos</i> mostra o status; toque em <i>Avaliar o vendedor</i>.</li>
+  </ol>
+</details>
+<div class="area" id="area"><div class="palco" id="palco"></div></div>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* =====================================================================
+   RECREAT - demonstração em HTML (dados fictícios, tudo no navegador)
+   ===================================================================== */
+const ICONES = {
+  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+  bag:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  utensils:'<path d="M6 3v8a2 2 0 0 0 4 0V3M8 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 1.5 5 4"/>',
+  store:'<path d="M4 9l1-5h14l1 5"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 12v8h14v-8"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
+  send:'<path d="M3 11l18-8-8 18-2-8-8-2z"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 18l6-5 4 3 3-2 5 4"/>',
+  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
+  check:'<path d="M5 12l5 5L20 7"/>',
+  star:'<polygon points="12,3 14.8,9 21,9.7 16.3,14 17.7,20.5 12,17.2 6.3,20.5 7.7,14 3,9.7 9.2,9"/>',
+  qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 20v1"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  logout:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
+  flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+  food:'<path d="M5 11h14a7 7 0 0 0-14 0z"/><path d="M4 15h16M6 15v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  hour:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+};
+const I = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24">${ICONES[n] || ''}</svg>`;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const moeda = (v) => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+const iniciais = (n) => String(n || '?').trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+const pad = (n) => String(n).padStart(2, '0');
+const isoDia = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const hojeISO = () => isoDia(new Date());
+const somarDias = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return isoDia(d); };
+const DIAS = ['domingo','segunda-feira','terca-feira','quarta-feira','quinta-feira','sexta-feira','sabado'];
+const MESES = ['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dataExtenso = (iso) => { const [a, m, d] = iso.split('-').map(Number); const t = `${DIAS[new Date(a, m - 1, d).getDay()]}, ${d} de ${MESES[m - 1]}`; return t[0].toUpperCase() + t.slice(1); };
+const dataCurta = (iso) => iso === hojeISO() ? 'Hoje' : iso === somarDias(1) ? 'Amanha' : iso.slice(8) + '/' + iso.slice(5, 7);
+const rotuloData = (iso) => iso === hojeISO() ? 'Hoje' : iso === somarDias(1) ? 'Amanha' : iso.slice(8) + '/' + iso.slice(5, 7);
+const hhmm = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+
+const CATEGORIAS = { 1: 'Fritos', 2: 'Assados', 3: 'Doces', 4: 'Bebidas', 5: 'Combos' };
+const STATUS_ROT = { pendente: 'Aguardando confirmacao', aceito: 'Aceito', em_preparo: 'Em preparo', pronto: 'Pronto para retirada', retirado: 'Retirado', cancelado: 'Cancelado', recusado: 'Recusado' };
+const HORARIOS = ['07:30','08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+const FLUXO = { pendente: ['aceito', 'recusado'], aceito: ['em_preparo', 'cancelado'], em_preparo: ['pronto', 'cancelado'], pronto: ['retirado', 'cancelado'] };
+const ACAO_ROT = { aceito: ['Aceitar pedido', 'check'], recusado: ['Recusar', 'x'], em_preparo: ['Iniciar preparo', 'flame'], pronto: ['Marcar como pronto', 'check'], retirado: ['Cliente retirou', 'bag'], cancelado: ['Cancelar pedido', 'x'] };
+
+/* ---------------- Pix (BR Code), mesma logica do backend (Pix.php) ---------------- */
+const Pix = {
+  campo: (id, v) => id + String(v.length).padStart(2, '0') + v,
+  limpar(t, lim) {
+    t = String(t).toUpperCase().trim().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+    return t.slice(0, lim);
+  },
+  crc16(s) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < s.length; i++) { crc ^= s.charCodeAt(i) << 8; for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF; }
+    return crc.toString(16).toUpperCase().padStart(4, '0');
+  },
+  normalizar(chave, tipo) {
+    chave = chave.trim();
+    if (tipo === 'cpf' || tipo === 'cnpj') return chave.replace(/\D/g, '');
+    if (tipo === 'telefone') { let n = chave.replace(/\D/g, ''); if (n.length <= 11) n = '55' + n; return '+' + n; }
+    if (tipo === 'email') return chave.toLowerCase();
+    return chave;
+  },
+  payload(chave, nome, cidade, valor, txid) {
+    const P = Pix.campo;
+    nome = Pix.limpar(nome, 25) || 'RECEBEDOR'; cidade = Pix.limpar(cidade, 15) || 'BRASIL';
+    txid = String(txid).replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***';
+    const conta = P('00', 'BR.GOV.BCB.PIX') + P('01', chave);
+    let s = P('00', '01') + P('26', conta) + P('52', '0000') + P('53', '986') + (valor > 0 ? P('54', valor.toFixed(2)) : '') + P('58', 'BR') + P('59', nome) + P('60', cidade) + P('62', P('05', txid)) + '6304';
+    return s + Pix.crc16(s);
+  },
+};
+function qrSvg(texto) {
+  const q = qrcode(0, 'M'); q.addData(texto); q.make();
+  const n = q.getModuleCount(); let r = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;
+  return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" fill="#20160E">${r}</svg>`;
+}
+
+/* ---------------- dados de demonstração (os mesmos do banco de teste) ---------------- */
+let DB;
+function semear() {
+  const h = hojeISO();
+  DB = {
+    seq: { pedido: 100, msg: 100, prod: 100 },
+    usuarios: [
+      { id: 1, nome: 'Ana Souza', email: 'ana@recreat.com', tel: '(14) 99101-0001', desde: '17/11/2026' },
+      { id: 2, nome: 'Bruno Lima', email: 'bruno@recreat.com', tel: '(14) 99101-0002', desde: '17/11/2026' },
+      { id: 3, nome: 'Carla Mendes', email: 'carla@recreat.com', tel: '(14) 99101-0003', desde: '17/11/2026' },
+      { id: 4, nome: 'Diego Alves', email: 'diego@recreat.com', tel: '(14) 99101-0004', desde: '17/11/2026' },
+      { id: 5, nome: 'Eduarda Rocha', email: 'eduarda@recreat.com', tel: '(14) 99101-0005', desde: '17/11/2026' },
+    ],
+    vendedores: [
+      { id: 1, uid: 3, nome: 'Ponto da Carla', desc: 'Salgados fritos na hora todos os dias. Coxinha e bolinha de queijo sao os campeoes.', ref: 'Corredor do Bloco A, perto da secretaria', horario: 'Seg a Sex, 09h00 as 16h00', aberto: true, x: 190, y: 190, pix: { chave: 'carla@recreat.com', tipo: 'email', nome: 'CARLA MENDES' }, aceitaPix: true, aceitaRetirada: true },
+      { id: 2, uid: 4, nome: 'Salgados do Diego', desc: 'Assados leves, esfihas e pao de queijo. Peca com antecedencia para garantir.', ref: 'Quadra coberta, mesa da entrada', horario: 'Seg a Sex, 09h30 as 15h00', aberto: true, x: 255, y: 150, pix: { chave: '14991010003', tipo: 'telefone', nome: 'DIEGO ALVES' }, aceitaPix: true, aceitaRetirada: true },
+      { id: 3, uid: 5, nome: 'Cantinho da Duda', desc: 'Doces, brownies e bebidas geladas para o intervalo.', ref: 'Patio central, ao lado do bebedouro', horario: 'Seg a Sex, 09h00 as 17h00', aberto: true, x: 110, y: 235, pix: null, aceitaPix: false, aceitaRetirada: true },
+    ],
+    produtos: [
+      [1,1,1,'Coxinha de frango','Massa crocante com recheio cremoso de frango desfiado.',6.00,1],[2,1,1,'Bolinha de queijo','Queijo mussarela derretido por dentro.',5.50,1],
+      [3,1,1,'Risoles de carne','Recheio de carne moida temperada.',6.00,1],[4,1,1,'Kibe','Kibe frito de carne com trigo.',5.50,1],
+      [5,1,2,'Enroladinho de salsicha','Massa assada com salsicha e catupiry.',5.00,1],[6,1,4,'Suco de laranja 300ml','Suco natural gelado.',4.00,1],
+      [7,2,2,'Esfiha de carne','Aberta, assada na hora.',5.00,1],[8,2,2,'Esfiha de queijo','Aberta, com bastante mussarela.',5.00,1],
+      [9,2,2,'Pao de queijo (2 un)','Quentinho, direto do forno.',4.50,1],[10,2,1,'Pastel de queijo','Pastel frito grande.',7.00,1],
+      [11,2,5,'Combo esfiha + refri','Uma esfiha a escolha e uma lata de refrigerante.',9.50,1],[12,2,4,'Refrigerante lata','Coca, Guarana ou Fanta.',5.00,1],
+      [13,3,3,'Brownie de chocolate','Massa umida com pedacos de chocolate.',7.00,1],[14,3,3,'Bolo de cenoura','Fatia generosa com cobertura de brigadeiro.',6.00,1],
+      [15,3,3,'Brigadeiro gourmet','Unidade, embalado individualmente.',3.00,1],[16,3,4,'Cafe com leite 200ml','Feito na hora.',4.00,1],
+      [17,3,4,'Agua mineral 500ml','Gelada.',3.00,1],[18,3,1,'Coxinha de carne seca','Recheio de carne seca com catupiry.',7.50,0],
+    ].map(([id, vid, cat, nome, desc, preco, disp]) => ({ id, vid, cat, nome, desc, preco, disp: !!disp })),
+    pedidos: [
+      { id: 1, cod: 'RC0001', cid: 1, vid: 1, data: h, hora: '09:40', status: 'retirado', tipo: 'pix', pag: 'pago', obs: 'Sem pimenta, por favor.', criado: h, itens: [['Coxinha de frango', 6, 2], ['Bolinha de queijo', 5.5, 1]], aval: { nota: 5, txt: 'Coxinha muito boa e o pedido estava pronto no horario.' } },
+      { id: 2, cod: 'RC0002', cid: 1, vid: 2, data: h, hora: '10:00', status: 'pendente', tipo: 'pix', pag: 'comprovante_enviado', obs: '', criado: h, itens: [['Esfiha de carne', 5, 2], ['Pao de queijo (2 un)', 4.5, 1]], aval: null },
+      { id: 3, cod: 'RC0003', cid: 2, vid: 3, data: h, hora: '15:20', status: 'em_preparo', tipo: 'retirada', pag: 'pendente', obs: '', criado: h, itens: [['Brownie de chocolate', 7, 1], ['Bolo de cenoura', 6, 1]], aval: null },
+      { id: 4, cod: 'RC0004', cid: 2, vid: 1, data: somarDias(-3), hora: '10:10', status: 'retirado', tipo: 'retirada', pag: 'pago', obs: '', criado: somarDias(-3), itens: [['Bolinha de queijo', 5.5, 2]], aval: { nota: 4, txt: 'Gostei bastante, so demorou um pouco.' } },
+      { id: 5, cod: 'RC0005', cid: 1, vid: 2, data: somarDias(-2), hora: '09:50', status: 'retirado', tipo: 'pix', pag: 'pago', obs: '', criado: somarDias(-2), itens: [['Esfiha de queijo', 5, 2]], aval: { nota: 5, txt: 'Esfiha quentinha, recomendo.' } },
+      { id: 6, cod: 'RC0006', cid: 2, vid: 3, data: somarDias(-1), hora: '15:00', status: 'retirado', tipo: 'retirada', pag: 'pago', obs: '', criado: somarDias(-1), itens: [['Brownie de chocolate', 7, 1]], aval: { nota: 5, txt: 'Brownie maravilhoso.' } },
+    ].map((p) => ({ ...p, total: p.itens.reduce((s, [, pr, q]) => s + pr * q, 0) })),
+    mensagens: [
+      { id: 1, pid: 2, de: 4, txt: 'Oi! Minha chave Pix ja aparece ai no app. Assim que cair eu confirmo por aqui.', comp: false, hora: '09:12' },
+      { id: 2, pid: 2, de: 1, txt: 'Acabei de pagar, ja mando o comprovante.', comp: false, hora: '09:14' },
+    ],
+  };
+}
+const U = (id) => DB.usuarios.find((u) => u.id === id);
+const V = (id) => DB.vendedores.find((v) => v.id === id);
+const PROD = (id) => DB.produtos.find((p) => p.id === id);
+const PED = (id) => DB.pedidos.find((p) => p.id === id);
+const vendedorDe = (uid) => DB.vendedores.find((v) => v.uid === uid);
+const notaDe = (vid) => { const a = DB.pedidos.filter((p) => p.vid === vid && p.aval); return { media: a.length ? a.reduce((s, p) => s + p.aval.nota, 0) / a.length : 0, total: a.length }; };
+const estrelas = (n) => '★★★★★'.slice(0, Math.round(n)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(n));
+const pagInfo = (p) => {
+  if (p.pag === 'pago') return { cor: 'verde', rot: p.tipo === 'pix' ? 'Pix confirmado' : 'Pago na retirada' };
+  if (p.tipo === 'pix') return { cor: 'amarelo', rot: p.pag === 'comprovante_enviado' ? 'Pix - comprovante enviado' : 'Pix - aguardando pagamento' };
+  return { cor: 'azul', rot: 'Paga na retirada' };
+};
+const ativo = (p) => ['pendente', 'aceito', 'em_preparo', 'pronto'].includes(p.status);
+
+/* ---------------- celular (uma instancia por aparelho) ---------------- */
+const PHONES = [];
+function atualizarTodos() { PHONES.forEach((p) => p.render()); }
+
+class Phone {
+  constructor(raiz, titulo, uid, modo) {
+    this.raiz = raiz; this.titulo = titulo; this.uid = uid; this.modo = modo;
+    this.aba = modo === 'vender' ? 'painel' : 'inicio';
+    this.pilha = []; this.carrinho = { vid: null, itens: {} };
+    this.ag = null; this.txt = {}; this.filtro = {}; this.pixAba = 'qr'; this.aviso = null; this.mapaSel = null;
+    raiz.addEventListener('click', (e) => { const t = e.target.closest('[data-a]'); if (t) { this.acao(t.dataset.a, t.dataset.v, t); } });
+    raiz.addEventListener('input', (e) => {
+      if (!e.target.dataset.in) return; this.txt[e.target.dataset.in] = e.target.value;
+      if (e.target.dataset.in === 'busca') { // filtra a lista enquanto digita, mantendo o foco no campo
+        clearTimeout(this._b); this._b = setTimeout(() => { this.render(); const i = this.raiz.querySelector('[data-in="busca"]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250);
+      }
+    });
+    raiz.addEventListener('change', (e) => { if (e.target.dataset.in) this.txt[e.target.dataset.in] = e.target.value; });
+    raiz.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.enter) { e.preventDefault(); this.acao(e.target.dataset.enter); } });
+  }
+  get user() { return this.uid ? U(this.uid) : null; }
+  get ponto() { return this.uid ? vendedorDe(this.uid) : null; }
+  // O aviso e desenhado direto no DOM (sem re-renderizar a tela), para nao tirar o foco de quem esta digitando
+  toast(t) {
+    this.aviso = t; const scr = this.raiz.querySelector('.scr');
+    if (scr) { scr.querySelectorAll('.sino').forEach((e) => e.remove()); const d = document.createElement('div'); d.className = 'sino'; d.textContent = t; scr.appendChild(d); }
+    clearTimeout(this._t); this._t = setTimeout(() => { this.aviso = null; this.raiz.querySelectorAll('.sino').forEach((e) => e.remove()); }, 2600);
+  }
+  ir(tela, params = {}) { this.pilha.push({ tela, ...params }); this.render(true); }
+  voltar() { this.pilha.pop(); this.render(true); }
+  /* ---- chave de tela (para manter a rolagem quando so os dados mudam) ---- */
+  telaAtual() { return this.pilha.length ? this.pilha[this.pilha.length - 1] : { tela: this.aba }; }
+
+  render(resetaScroll = false) {
+    const ant = this.raiz.querySelector('.corpo'); const rol = ant ? ant.scrollTop : 0; const chave = this._chave;
+    const t = this.telaAtual(); const novaChave = this.modo + '|' + t.tela + '|' + (t.id || '');
+    let html = '';
+    if (!this.user) html = this.shell(this.telaLogin(), { semAbas: true, semCab: true });
+    else {
+      const r = this.telas()[t.tela];
+      const out = r ? r.call(this, t) : { corpo: '<div class="vazio">Tela nao encontrada</div>' };
+      html = this.shell(out.corpo, { titulo: out.titulo, rodape: out.rodape, semAbas: this.pilha.length > 0, voltar: this.pilha.length > 0, semCab: !this.pilha.length, chat: out.chat });
+    }
+    this.raiz.innerHTML = html;
+    const novo = this.raiz.querySelector('.corpo');
+    if (novo) { if (novaChave === chave && !resetaScroll) novo.scrollTop = rol; else if (this.telaAtual().tela === 'chat') novo.scrollTop = 99999; }
+    this._chave = novaChave;
+  }
+  shell(corpo, o = {}) {
+    const abas = this.modo === 'vender'
+      ? [['painel', 'Painel', 'chart'], ['cardapio', 'Cardapio', 'utensils'], ['pedidosV', 'Pedidos', 'receipt'], ['clientes', 'Clientes', 'people'], ['meuPonto', 'Meu ponto', 'store']]
+      : [['inicio', 'Inicio', 'home'], ['mapa', 'Mapa', 'map'], ['carrinho', 'Carrinho', 'bag'], ['pedidos', 'Pedidos', 'receipt'], ['perfil', 'Perfil', 'user']];
+    const qtd = Object.values(this.carrinho.itens).reduce((a, b) => a + b, 0);
+    return `<div class="phone"><div class="scr">
+      <div class="sb"><span>${hhmm()}</span><div class="ilha"></div><span>●●● 100%</span></div>
+      ${o.voltar ? `<div class="cab"><button class="vol" data-a="voltar">${I('back')}</button><b>${esc(o.titulo || '')}</b></div>` : ''}
+      <div class="corpo">${corpo}</div>
+      ${o.rodape || ''}
+      ${o.semAbas ? '' : `<div class="abas">${abas.map(([k, r, ic]) => `<button class="aba ${this.aba === k ? 'on' : ''}" data-a="aba" data-v="${k}">${I(ic)}${r}${k === 'carrinho' && qtd ? `<span class="ponto">${qtd}</span>` : ''}</button>`).join('')}</div>`}
+      ${this.aviso ? `<div class="sino">${esc(this.aviso)}</div>` : ''}
+    </div></div>`;
+  }
+
+  /* ============================ ACOES ============================ */
+  acao(a, v, el) {
+    const t = this.telaAtual();
+    switch (a) {
+      case 'voltar': return this.voltar();
+      case 'aba': this.pilha = []; this.aba = v; return this.render(true);
+      case 'ponto': return this.ir('ponto', { id: +v });
+      case 'pedido': return this.ir(this.modo === 'vender' ? 'pedidoV' : 'pedido', { id: +v });
+      case 'abaPonto': t.aba = v; return this.render();
+      case 'abaPedidos': this.filtro.pedidos = v; return this.render();
+      case 'abaPV': this.filtro.pv = v; return this.render();
+      case 'filtroCli': this.filtro.cli = v; return this.render();
+      case 'sair': this.uid = null; this.pilha = []; return this.render(true);
+      case 'entrarDemo': { const u = U(+v); this.uid = u.id; this.modo = vendedorDe(u.id) && +v >= 3 ? 'vender' : 'comprar'; this.aba = this.modo === 'vender' ? 'painel' : 'inicio'; this.pilha = []; return this.render(true); }
+      case 'login': {
+        const u = DB.usuarios.find((x) => x.email === (this.txt.email || '').trim().toLowerCase());
+        if (!u || (this.txt.senha || '') !== '123456') return this.toast('E-mail ou senha incorretos.');
+        this.uid = u.id; this.modo = vendedorDe(u.id) ? 'vender' : 'comprar'; this.aba = this.modo === 'vender' ? 'painel' : 'inicio'; this.pilha = []; this.txt = {}; return this.render(true);
+      }
+      case 'irCadastro': return this.ir('cadastro');
+      case 'cadastrar': {
+        const n = (this.txt.nome || '').trim(), e = (this.txt.email || '').trim().toLowerCase();
+        if (n.length < 3 || !e.includes('@') || (this.txt.senha || '').length < 6) return this.toast('Preencha nome, e-mail e senha (6+ caracteres).');
+        if (DB.usuarios.some((x) => x.email === e)) return this.toast('Este e-mail ja esta cadastrado.');
+        const id = Math.max(...DB.usuarios.map((x) => x.id)) + 1; DB.usuarios.push({ id, nome: n, email: e, tel: this.txt.tel || '', desde: new Date().toLocaleDateString('pt-BR') });
+        this.uid = id; this.modo = 'comprar'; this.aba = 'inicio'; this.pilha = []; this.txt = {}; atualizarTodos(); return;
+      }
+      /* ----- carrinho ----- */
+      case 'add': { const pr = PROD(+v); const vid = pr.vid;
+        if (this.carrinho.vid !== null && this.carrinho.vid !== vid) { this.carrinho = { vid, itens: {} }; this.toast('Carrinho reiniciado: um ponto por pedido.'); }
+        this.carrinho.vid = vid; this.carrinho.itens[pr.id] = Math.min((this.carrinho.itens[pr.id] || 0) + 1, 50); return this.render(); }
+      case 'menos': { const id = +v; this.carrinho.itens[id] = (this.carrinho.itens[id] || 0) - 1; if (this.carrinho.itens[id] <= 0) delete this.carrinho.itens[id]; if (!Object.keys(this.carrinho.itens).length) this.carrinho.vid = null; return this.render(); }
+      case 'limpar': this.carrinho = { vid: null, itens: {} }; return this.render();
+      case 'verCarrinho': this.pilha = []; this.aba = 'carrinho'; return this.render(true);
+      case 'horario': this.ag = { data: this.horariosHoje().length ? hojeISO() : somarDias(1), hora: null, pag: null, obs: '' }; return this.ir('agendamento');
+      case 'agDia': this.ag.data = v; this.ag.hora = null; return this.render();
+      case 'agHora': this.ag.hora = v; return this.render();
+      case 'agPag': this.ag.pag = v; return this.render();
+      case 'confirmar': {
+        const ag = this.ag, vend = V(this.carrinho.vid); if (!ag.hora) return this.toast('Escolha o horario da retirada.');
+        const pag = ag.pag || (vend.aceitaRetirada ? 'retirada' : 'pix');
+        const itens = Object.entries(this.carrinho.itens).map(([id, q]) => { const p = PROD(+id); return [p.nome, p.preco, q]; });
+        const id = ++DB.seq.pedido; const ped = { id, cod: 'RC' + Math.random().toString(16).slice(2, 6).toUpperCase(), cid: this.uid, vid: vend.id, data: ag.data, hora: ag.hora, status: 'pendente', tipo: pag, pag: 'pendente', obs: this.txt.obs || '', criado: hojeISO(), itens, total: itens.reduce((s, [, pr, q]) => s + pr * q, 0), aval: null };
+        DB.pedidos.push(ped); this.carrinho = { vid: null, itens: {} }; this.txt.obs = ''; this.pilha = []; this.aba = 'pedidos'; this.filtro.pedidos = 'andamento';
+        atualizarTodos(); this.toast('Agendamento confirmado!'); if (pag === 'pix') { this.pixAba = 'qr'; this.ir('pix', { id }); } return;
+      }
+      /* ----- pedidos ----- */
+      case 'pix': this.pixAba = 'qr'; return this.ir('pix', { id: +v });
+      case 'pixAba': this.pixAba = v; return this.render();
+      case 'copiar': this.toast('Codigo Pix copiado!'); try { navigator.clipboard.writeText(v); } catch (e) {} return;
+      case 'chat': return this.ir('chat', { id: +v });
+      case 'enviarMsg': { const p = PED(t.id); const tx = (this.txt.msg || '').trim(); if (!tx) return; DB.mensagens.push({ id: ++DB.seq.msg, pid: p.id, de: this.uid, txt: tx, comp: false, hora: hhmm() }); this.txt.msg = ''; atualizarTodos(); return; }
+      case 'comprovante': { const p = PED(t.id); DB.mensagens.push({ id: ++DB.seq.msg, pid: p.id, de: this.uid, txt: '', comp: true, hora: hhmm() }); if (p.tipo === 'pix' && p.pag !== 'pago' && p.cid === this.uid) p.pag = 'comprovante_enviado'; atualizarTodos(); return this.toast('Comprovante enviado.'); }
+      case 'cancelarC': { const p = PED(+v); p.status = 'cancelado'; atualizarTodos(); return this.toast('Pedido cancelado.'); }
+      case 'avaliar': return this.ir('avaliar', { id: +v, nota: 0 });
+      case 'nota': t.nota = +v; return this.render();
+      case 'enviarAval': { if (!t.nota) return this.toast('Escolha de 1 a 5 estrelas.'); PED(t.id).aval = { nota: t.nota, txt: (this.txt.coment || '').trim() }; this.txt.coment = ''; this.pilha = []; atualizarTodos(); return this.toast('Obrigado pela avaliacao!'); }
+      /* ----- vendedor: pedidos ----- */
+      case 'status': { const p = PED(t.id); if (!(FLUXO[p.status] || []).includes(v)) return; p.status = v; atualizarTodos(); return this.toast('Status atualizado.'); }
+      case 'pago': { const p = PED(t.id); p.pag = 'pago'; atualizarTodos(); return this.toast('Pagamento confirmado.'); }
+      case 'desfazer': { const p = PED(t.id); p.pag = (p.tipo === 'pix' && DB.mensagens.some((m) => m.pid === p.id && m.comp)) ? 'comprovante_enviado' : 'pendente'; atualizarTodos(); return this.toast('Confirmacao desfeita.'); }
+      case 'pausar': { this.ponto.aberto = !this.ponto.aberto; atualizarTodos(); return this.toast(this.ponto.aberto ? 'Pedidos reabertos.' : 'Pedidos pausados.'); }
+      /* ----- vendedor: cardapio / ponto ----- */
+      case 'dispo': { const p = PROD(+v); p.disp = !p.disp; atualizarTodos(); return; }
+      case 'excluir': { DB.produtos = DB.produtos.filter((p) => p.id !== +v); atualizarTodos(); return this.toast('Produto removido.'); }
+      case 'novoProd': this.txt.pn = ''; this.txt.pd = ''; this.txt.pp = ''; this.txt.pc = '1'; return this.ir('prodForm', { id: 0 });
+      case 'editProd': { const p = PROD(+v); this.txt.pn = p.nome; this.txt.pd = p.desc; this.txt.pp = String(p.preco).replace('.', ','); this.txt.pc = String(p.cat); return this.ir('prodForm', { id: p.id }); }
+      case 'cat': this.txt.pc = v; return this.render();
+      case 'salvarProd': {
+        const nome = (this.txt.pn || '').trim(), preco = parseFloat(String(this.txt.pp || '').replace(',', '.'));
+        if (nome.length < 2 || !(preco > 0)) return this.toast('Informe nome e preco validos.');
+        if (t.id) { const p = PROD(t.id); Object.assign(p, { nome, desc: this.txt.pd || '', preco, cat: +this.txt.pc }); }
+        else DB.produtos.push({ id: ++DB.seq.prod, vid: this.ponto.id, cat: +this.txt.pc, nome, desc: this.txt.pd || '', preco, disp: true });
+        this.pilha = []; atualizarTodos(); return this.toast('Produto salvo.');
+      }
+      case 'salvarPonto': { const pt = this.ponto; if ((this.txt.pnome || '').trim().length >= 3) pt.nome = this.txt.pnome.trim(); if (this.txt.pdesc != null) pt.desc = this.txt.pdesc; if (this.txt.phor != null) pt.horario = this.txt.phor; if (this.txt.pref != null) pt.ref = this.txt.pref;
+        if (pt.aceitaPix && (this.txt.chave ?? pt.pix?.chave ?? '').trim()) pt.pix = { chave: (this.txt.chave ?? pt.pix?.chave).trim(), tipo: this.txt.tipo || pt.pix?.tipo || 'aleatoria', nome: (this.txt.rec ?? pt.pix?.nome ?? pt.nome).toUpperCase() };
+        if (pt.aceitaPix && !pt.pix) return this.toast('Para aceitar Pix, informe a chave.');
+        atualizarTodos(); return this.toast('Ponto de venda atualizado.'); }
+      case 'swPix': { const pt = this.ponto; if (!pt.aceitaPix && !pt.pix) return this.toast('Preencha a chave Pix e salve antes.'); pt.aceitaPix = !pt.aceitaPix; if (!pt.aceitaPix && !pt.aceitaRetirada) pt.aceitaRetirada = true; return this.render(); }
+      case 'swRet': { const pt = this.ponto; pt.aceitaRetirada = !pt.aceitaRetirada; if (!pt.aceitaRetirada && !pt.aceitaPix) pt.aceitaPix = true; return this.render(); }
+      case 'modoVender': this.modo = 'vender'; this.aba = 'painel'; this.pilha = []; return this.render(true);
+      case 'modoComprar': this.modo = 'comprar'; this.aba = 'perfil'; this.pilha = []; return this.render(true);
+      case 'abrirPonto': return this.ir('abrirPonto');
+      case 'criarPonto': { const n = (this.txt.anome || '').trim(); if (n.length < 3) return this.toast('Informe o nome do ponto (3+ letras).');
+        DB.vendedores.push({ id: DB.vendedores.length + 1, uid: this.uid, nome: n, desc: this.txt.adesc || '', ref: this.txt.aref || 'Na escola', horario: this.txt.ahor || 'Seg a Sex, 09h00 as 16h00', aberto: true, x: 150 + Math.random() * 120, y: 130 + Math.random() * 160, pix: null, aceitaPix: false, aceitaRetirada: true });
+        this.modo = 'vender'; this.aba = 'painel'; this.pilha = []; atualizarTodos(); return this.toast('Ponto criado! Modo vendedor ligado.'); }
+      case 'mapaPino': this.mapaSel = +v; return this.render();
+      case 'fecharPop': this.mapaSel = null; return this.render();
+      case 'senha': return this.toast('Senha alterada (demonstração).');
+      case 'ajuda': return;
+    }
+  }
+  horariosHoje() { const d = new Date(); const m = d.getHours() * 60 + d.getMinutes(); return HORARIOS.filter((h) => { const [a, b] = h.split(':').map(Number); return a * 60 + b > m + 10; }); }
+
+  /* ============================ TELAS ============================ */
+  telaLogin() {
+    return `<div style="padding-top:50px"><div class="logo">${I('food', 'g').replace('class="ic g"', 'class="ic g" style="width:38px;height:38px"')}</div>
+      <div style="text-align:center"><div style="font-size:30px;font-weight:900;letter-spacing:2px">RECREAT</div><div class="peq" style="margin:4px 0 26px">Agende seu salgado e retire sem fila</div></div>
+      <div class="rot">E-mail</div><input class="in" data-in="email" data-enter="login" placeholder="seunome@email.com" value="${esc(this.txt.email || '')}">
+      <div class="rot">Senha</div><input class="in" type="password" data-in="senha" data-enter="login" placeholder="Sua senha" value="${esc(this.txt.senha || '')}">
+      <button class="btn" data-a="login" style="margin-top:16px">Entrar</button>
+      <div class="peq" style="text-align:center;margin:14px 0">Ainda nao tem conta? <b style="color:var(--marcaEscura);cursor:pointer" data-a="irCadastro">Criar agora</b></div>
+      <div class="eti" style="text-align:center;border-top:1px solid var(--contorno);padding-top:14px">Contas de teste</div>
+      <div style="display:flex;gap:8px;justify-content:center"><button class="btn suave sm" data-a="entrarDemo" data-v="1">${I('user', 'p')} Cliente</button><button class="btn suave sm" data-a="entrarDemo" data-v="3">${I('store', 'p')} Vendedor</button></div>
+      <div class="peq" style="text-align:center;margin-top:10px;font-size:11px">Todas as senhas: 123456</div></div>`;
+  }
+  telas() {
+    return {
+      cadastro: () => ({ titulo: 'Criar conta', corpo: `<div class="tit">Criar conta</div><div class="sub">Leva menos de um minuto.</div>
+        <div class="rot">Nome completo</div><input class="in" data-in="nome" placeholder="Seu nome" value="${esc(this.txt.nome || '')}">
+        <div class="rot">E-mail</div><input class="in" data-in="email" placeholder="seunome@email.com" value="${esc(this.txt.email || '')}">
+        <div class="rot">Telefone</div><input class="in" data-in="tel" placeholder="(14) 99999-9999" value="${esc(this.txt.tel || '')}">
+        <div class="rot">Senha</div><input class="in" type="password" data-in="senha" placeholder="Pelo menos 6 caracteres" value="${esc(this.txt.senha || '')}">
+        <button class="btn" data-a="cadastrar" style="margin-top:18px">Criar conta</button>` }),
+      inicio: this.telaInicio, mapa: this.telaMapa, carrinho: this.telaCarrinho, pedidos: this.telaPedidos, perfil: this.telaPerfil,
+      ponto: this.telaPonto, agendamento: this.telaAgendamento, pedido: this.telaPedido, pix: this.telaPix, chat: this.telaChat, avaliar: this.telaAvaliar,
+      configuracoes: () => ({ titulo: 'Configuracoes', corpo: `<div class="rot">Senha atual</div><input class="in" type="password" placeholder="Senha atual"><div class="rot">Nova senha</div><input class="in" type="password" placeholder="Nova senha"><div class="rot">Confirmar</div><input class="in" type="password" placeholder="Repita a nova senha"><button class="btn" data-a="senha" style="margin-top:16px">Salvar nova senha</button>` }),
+      abrirPonto: this.telaAbrirPonto,
+      painel: this.telaPainel, cardapio: this.telaCardapio, pedidosV: this.telaPedidosV, clientes: this.telaClientes, meuPonto: this.telaMeuPonto,
+      pedidoV: this.telaPedidoV, prodForm: this.telaProdForm, avaliacoesV: this.telaAvalV,
+    };
+  }
+  cartaoPonto(v) { const n = notaDe(v.id); return `<div class="cartao clic" data-a="ponto" data-v="${v.id}"><div class="linha">
+      <div class="avatar">${iniciais(v.nome)}</div><div class="fx"><div style="font-weight:800;font-size:16px">${esc(v.nome)}</div>
+      <div><span class="est">${estrelas(n.media)}</span> <b style="font-size:12px">${n.total ? n.media.toFixed(1).replace('.', ',') : '0,0'} (${n.total})</b></div>
+      <div class="peq" style="margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${I('pin', 'p')} ${esc(v.ref)}</div></div>
+      <span class="chip ${v.aberto ? 'c-ok' : 'c-fraco'}">${v.aberto ? 'Aberto' : 'Pausado'}</span></div>
+      <div class="peq" style="border-top:1px solid var(--contorno);margin-top:10px;padding-top:9px">${I('clock', 'p')} ${esc(v.horario)}</div></div>`; }
+  telaInicio() {
+    const q = (this.txt.busca || '').toLowerCase(); const lista = DB.vendedores.filter((v) => !q || (v.nome + v.desc).toLowerCase().includes(q));
+    return { corpo: `<div class="peq" style="font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Oi, ${esc(this.user.nome.split(' ')[0])}</div><div class="tit">O que voce vai levar hoje?</div>
+      <div class="busca" style="margin-top:12px">${I('search', 'p')}<input data-in="busca" placeholder="Buscar ponto de venda" value="${esc(this.txt.busca || '')}"></div>
+      <div class="faixa" data-a="aba" data-v="mapa"><div class="bol">${I('map', 'g')}</div><div class="fx"><b>Ver no mapa</b><div class="peq" style="color:var(--marcaEscura)">Descubra quem esta vendendo perto de voce</div></div>${I('chev', 'p')}</div>
+      <div class="eti">Pontos de venda (${lista.length})</div>${lista.map((v) => this.cartaoPonto(v)).join('') || '<div class="vazio"><b>Nenhum ponto encontrado</b>Tente outro nome.</div>'}` };
+  }
+  telaMapa() {
+    const sel = this.mapaSel ? V(this.mapaSel) : null;
+    const pinos = DB.vendedores.map((v) => `<div class="pino" style="left:${v.x}px;top:${v.y}px" data-a="mapaPino" data-v="${v.id}"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#fff" stroke-width="1.5"><path d="M12 22s-8-6.5-8-12a8 8 0 0 1 16 0c0 5.5-8 12-8 12z"/><circle cx="12" cy="10" r="3" fill="#fff" stroke="none"/></svg></div>`).join('');
+    const pop = sel ? `<div class="pop" style="left:${sel.x}px;top:${sel.y}px"><b>${esc(sel.nome)}</b><div class="peq">${estrelas(notaDe(sel.id).media)} ${notaDe(sel.id).media.toFixed(1).replace('.', ',')} (${notaDe(sel.id).total} avaliacoes)</div><div class="peq">${esc(sel.ref)}</div><button class="btn sm" style="width:100%;margin-top:8px" data-a="ponto" data-v="${sel.id}">Ver perfil</button></div>` : '';
+    return { corpo: `<div class="tit">Mapa dos pontos</div><div class="sub">${DB.vendedores.length} pontos no mapa - toque em um marcador</div>
+      <div class="mapa"><svg class="fundo" viewBox="0 0 360 470" preserveAspectRatio="none">
+        <rect width="360" height="470" fill="#F2EEE6"/><path d="M-10 330 Q60 300 110 340 T240 380 L240 470 L-10 470Z" fill="#CFE3EE"/><path d="M-10 330 Q60 300 110 340 T240 380" fill="none" stroke="#B9D4E2" stroke-width="3"/>
+        <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M0 90 L360 130"/><path d="M0 200 L360 230"/><path d="M0 290 L360 300"/><path d="M70 0 L90 470"/><path d="M180 0 L200 470"/><path d="M290 0 L310 470"/></g>
+        <g stroke="#E5DDD0" stroke-width="1.5" fill="none"><path d="M0 150 L360 175"/><path d="M0 250 L360 262"/><path d="M130 0 L140 470"/><path d="M240 0 L255 470"/></g>
+        <rect x="205" y="35" width="90" height="48" fill="#E6D9C9" rx="3"/><text x="250" y="64" font-size="11" font-family="Arial" fill="#8B7967" text-anchor="middle">ETEC</text>
+        <rect x="20" y="110" width="40" height="60" fill="#CFE5C8" rx="3"/><rect x="215" y="285" width="50" height="40" fill="#CFE5C8" rx="3"/>
+        <g font-size="9" font-family="Arial" fill="#8B7967"><text x="95" y="86">Rua Professor Pedro Leme</text><text x="12" y="196">Rua Sete de Setembro</text><text x="205" y="296" transform="rotate(0)">Praca Central</text></g></svg>
+        ${pinos}${pop}</div><div class="peq" style="text-align:center;margin-top:8px;font-size:11px">Mapa ilustrativo da demonstracao (no app real: OpenStreetMap).</div>` };
+  }
+  telaPonto(t) {
+    const v = V(t.id), n = notaDe(v.id), aba = t.aba || 'cardapio'; const prods = DB.produtos.filter((p) => p.vid === v.id && p.disp);
+    const pagTxt = v.aceitaPix && v.aceitaRetirada ? 'Pix ou pagamento na retirada' : v.aceitaPix ? 'Somente Pix' : 'Pagamento presencial na retirada';
+    const qtdTot = Object.values(this.carrinho.itens).reduce((a, b) => a + b, 0), totC = this.totalCarrinho(); const doAqui = this.carrinho.vid === v.id && qtdTot > 0;
+    let lista = '';
+    if (aba === 'cardapio') lista = prods.map((p) => { const q = this.carrinho.vid === v.id ? (this.carrinho.itens[p.id] || 0) : 0; return `<div class="cartao"><div class="prod"><div class="foto">${I('food', 'g')}</div><div class="fx"><b>${esc(p.nome)}</b><div class="peq" style="line-height:1.3">${esc(p.desc)}</div><div style="margin-top:3px"><span class="preco">${moeda(p.preco)}</span> <span class="chip c-fraco" style="font-size:10.5px">${CATEGORIAS[p.cat]}</span></div></div>
+        ${q ? `<div class="qtd"><button data-a="menos" data-v="${p.id}">${I('minus', 'p')}</button><b>${q}</b><button data-a="add" data-v="${p.id}">${I('plus', 'p')}</button></div>` : `<button class="mais" data-a="add" data-v="${p.id}">${I('plus', 'g')}</button>`}</div></div>`; }).join('');
+    else if (aba === 'onde') lista = `<div class="cartao"><div class="kv"><span>${I('pin', 'p')}Onde</span><span>${esc(v.ref)}</span></div><div class="kv"><span>${I('clock', 'p')}Horario</span><span>${esc(v.horario)}</span></div><div class="peq" style="margin-top:8px">${esc(U(v.uid).nome)} - ${esc(U(v.uid).tel)}</div></div><div class="peq">Veja a localizacao exata na aba Mapa.</div>`;
+    else lista = DB.pedidos.filter((p) => p.vid === v.id && p.aval).map((p) => `<div class="cartao"><div class="linha"><b>${esc(U(p.cid).nome)}</b><span class="est">${estrelas(p.aval.nota)}</span></div>${p.aval.txt ? `<div class="corpo-t" style="margin-top:6px">${esc(p.aval.txt)}</div>` : ''}</div>`).join('') || '<div class="vazio"><b>Ainda sem avaliacoes</b></div>';
+    return { titulo: v.nome, rodape: doAqui ? `<div class="barra"><div class="fx"><div class="t">${qtdTot} ${qtdTot === 1 ? 'item' : 'itens'}</div><div class="preco" style="font-size:20px">${moeda(totC)}</div></div><button class="btn" style="flex:1" data-a="verCarrinho">${I('bag', 'p')} Ver carrinho</button></div>` : '',
+      corpo: `<div class="linha" style="margin-bottom:10px"><div class="avatar g">${iniciais(v.nome)}</div><div class="fx"><div class="tit" style="font-size:22px">${esc(v.nome)}</div><div><span class="est">${estrelas(n.media)}</span> <b>${n.media.toFixed(1).replace('.', ',')} (${n.total})</b></div><span class="chip ${v.aberto ? 'c-ok' : 'c-fraco'}" style="margin-top:4px">${v.aberto ? 'Aceitando pedidos' : 'Pedidos pausados'}</span></div></div>
+      <div class="corpo-t">${esc(v.desc)}</div>
+      <div class="cartao" style="margin-top:12px"><div class="kv"><span style="width:20px">${I('clock', 'p')}</span><span>${esc(v.horario)}</span></div><div class="kv"><span style="width:20px">${I('pin', 'p')}</span><span>${esc(v.ref)}</span></div><div class="kv"><span style="width:20px">${I('phone', 'p')}</span><span>${esc(U(v.uid).tel)}</span></div><div class="kv"><span style="width:20px">${I('wallet', 'p')}</span><span>${pagTxt}</span></div></div>
+      <div class="abasel"><button class="${aba === 'cardapio' ? 'on' : ''}" data-a="abaPonto" data-v="cardapio">Cardapio (${prods.length})</button><button class="${aba === 'onde' ? 'on' : ''}" data-a="abaPonto" data-v="onde">Onde fica</button><button class="${aba === 'aval' ? 'on' : ''}" data-a="abaPonto" data-v="aval">Avaliacoes (${n.total})</button></div>${lista}${doAqui ? '<div style="height:70px"></div>' : ''}` };
+  }
+  totalCarrinho() { return Object.entries(this.carrinho.itens).reduce((s, [id, q]) => s + PROD(+id).preco * q, 0); }
+  telaCarrinho() {
+    const ids = Object.keys(this.carrinho.itens);
+    if (!ids.length) return { corpo: `<div class="tit">Carrinho</div><div class="vazio"><div class="bol">${I('bag', 'g')}</div><b>Seu carrinho esta vazio</b>Escolha um ponto de venda e adicione salgados.<button class="btn" data-a="aba" data-v="inicio" style="margin-top:14px">Ver pontos de venda</button></div>` };
+    const v = V(this.carrinho.vid);
+    return { corpo: `<div class="cart-t"><div><div class="tit">Carrinho</div><div class="sub">${esc(v.nome)}</div></div><button class="mais" style="background:var(--erroFraco);color:var(--erro)" data-a="limpar">${I('trash', 'p')}</button></div>
+      ${ids.map((id) => { const p = PROD(+id); const q = this.carrinho.itens[id]; return `<div class="cartao"><div class="prod"><div class="foto" style="width:52px;height:52px">${I('food', 'g')}</div><div class="fx"><b>${esc(p.nome)}</b><div class="peq">${moeda(p.preco)} cada</div><div class="preco">${moeda(p.preco * q)}</div></div><div class="qtd"><button data-a="menos" data-v="${id}">${I('minus', 'p')}</button><b>${q}</b><button data-a="add" data-v="${id}">${I('plus', 'p')}</button></div></div></div>`; }).join('')}
+      <div class="cartao"><div class="eti" style="margin-top:0">Resumo</div>${ids.map((id) => `<div class="linha peq" style="color:var(--tinta);padding:3px 0"><span class="fx">${this.carrinho.itens[id]} x ${esc(PROD(+id).nome)}</span><span>${moeda(PROD(+id).preco * this.carrinho.itens[id])}</span></div>`).join('')}<div class="tot"><span>Total</span><span>${moeda(this.totalCarrinho())}</span></div></div>
+      <div class="aviso" style="background:var(--marcaFraca);color:var(--marcaEscura)">${I('wallet', 'p')}<span>Pagamento: voce escolhe na proxima etapa entre Pix e pagar na retirada, conforme o que o vendedor aceita.</span></div><div style="height:80px"></div>`,
+      rodape: `<div class="barra"><div class="fx"><div class="t">Total</div><div class="preco" style="font-size:20px">${moeda(this.totalCarrinho())}</div></div><button class="btn" style="flex:1.4" data-a="horario">${I('calendar', 'p')} Escolher horario</button></div>` };
+  }
+  telaAgendamento() {
+    const v = V(this.carrinho.vid), ag = this.ag; if (!v) { setTimeout(() => this.voltar(), 0); return { titulo: 'Agendar retirada', corpo: '' }; }
+    const dias = Array.from({ length: 7 }, (_, i) => somarDias(i)); const horas = ag.data === hojeISO() ? this.horariosHoje() : HORARIOS;
+    const pag = ag.pag || (v.aceitaRetirada ? 'retirada' : 'pix');
+    const forma = (k, ic, tit, sub) => `<div class="forma ${pag === k ? 'on' : ''}" data-a="agPag" data-v="${k}"><div class="bol">${I(ic)}</div><div class="fx"><b>${tit}</b><div class="peq">${sub}</div></div><div class="radio"></div></div>`;
+    return { titulo: 'Agendar retirada', corpo: `<div class="sel">${I('store', 'p')} ${esc(v.nome)}</div>
+      <div class="rot" style="margin-top:0">Dia da retirada</div><div class="dias">${dias.map((d) => `<button class="dia ${ag.data === d ? 'on' : ''}" data-a="agDia" data-v="${d}">${dataCurta(d)}</button>`).join('')}</div><div class="peq" style="margin-top:6px">${dataExtenso(ag.data)}</div>
+      <div class="rot">Horario</div>${horas.length ? `<div class="hor">${horas.map((h) => `<button class="${ag.hora === h ? 'on' : ''}" data-a="agHora" data-v="${h}">${h}</button>`).join('')}</div>` : '<div class="aviso" style="background:var(--avisoFraco)">Nao ha mais horarios disponiveis hoje. Escolha outro dia.</div>'}
+      <div class="rot">Observacao (opcional)</div><textarea class="in" data-in="obs" placeholder="Ex.: sem pimenta, embalar separado...">${esc(this.txt.obs || '')}</textarea>
+      <div class="cartao" style="margin-top:14px"><div class="eti" style="margin-top:0">Seu pedido</div>${Object.keys(this.carrinho.itens).map((id) => `<div class="linha peq" style="color:var(--tinta);padding:3px 0"><span class="fx">${this.carrinho.itens[id]} x ${esc(PROD(+id).nome)}</span><span>${moeda(PROD(+id).preco * this.carrinho.itens[id])}</span></div>`).join('')}<div class="tot"><span>Total a pagar ${pag === 'pix' ? 'no Pix' : 'na retirada'}</span><span>${moeda(this.totalCarrinho())}</span></div></div>
+      <div class="rot">Como voce quer pagar</div>${v.aceitaRetirada ? forma('retirada', 'wallet', 'Pagar na retirada', 'Voce paga em dinheiro na hora de buscar.') : ''}${v.aceitaPix ? forma('pix', 'qr', 'Pagar agora com Pix', 'QR Code ou chave, e voce manda o comprovante no chat.') : ''}
+      <div class="aviso">${I('info', 'p')}<span>O RECREAT nao cobra nada pelo app e nao recebe o seu dinheiro. No Pix voce paga direto na chave do vendedor; na retirada, em maos.</span></div><div style="height:80px"></div>`,
+      rodape: `<div class="barra"><div class="fx"><div class="t">${ag.hora ? dataCurta(ag.data) + ' as ' + ag.hora : 'Escolha o horario'}</div><div class="preco" style="font-size:19px">${moeda(this.totalCarrinho())}</div></div><button class="btn" style="flex:1.3;${ag.hora ? '' : 'opacity:.5'}" data-a="confirmar">Confirmar agendamento</button></div>` };
+  }
+  cartaoPedido(p, comoVend) {
+    const info = pagInfo(p); const nome = comoVend ? U(p.cid).nome : V(p.vid).nome; const nm = DB.mensagens.filter((m) => m.pid === p.id).length;
+    return `<div class="cartao clic listra ${info.cor}" data-a="pedido" data-v="${p.id}"><div class="linha top"><div class="fx"><div class="peq" style="color:var(--marcaEscura);font-weight:800;letter-spacing:1px">#${p.cod}</div><div style="font-weight:800;font-size:16px">${esc(nome)}</div></div><span class="chip c-${p.status}">${p.status === 'pendente' ? '● ' : ''}${STATUS_ROT[p.status]}</span></div>
+      <div class="linha" style="margin-top:10px;border-top:1px dashed var(--contorno);padding-top:10px"><span class="peq fx">${I('calendar', 'p')} ${rotuloData(p.data)} as ${p.hora}</span><div style="text-align:right"><div class="peq" style="font-size:10px;letter-spacing:1px">TOTAL</div><span class="preco" style="font-size:19px">${moeda(p.total)}</span></div></div>
+      <div class="linha" style="margin-top:8px"><span class="chip c-${info.cor}">${I('clock', 'p')} ${info.rot}</span><span class="fx"></span>${nm ? I('chat', 'p') : ''}</div></div>`;
+  }
+  telaPedidos() {
+    const f = this.filtro.pedidos || 'andamento'; const meus = DB.pedidos.filter((p) => p.cid === this.uid).sort((a, b) => b.id - a.id);
+    const lista = meus.filter((p) => (f === 'andamento') === ativo(p));
+    return { corpo: `<div class="tit">Meus pedidos</div><div class="abasel" style="width:70%"><button class="${f === 'andamento' ? 'on' : ''}" data-a="abaPedidos" data-v="andamento">Em andamento</button><button class="${f === 'hist' ? 'on' : ''}" data-a="abaPedidos" data-v="hist">Historico</button></div>
+      ${lista.map((p) => this.cartaoPedido(p, false)).join('') || `<div class="vazio"><div class="bol">${I('receipt', 'g')}</div><b>Nada por aqui</b>${f === 'andamento' ? 'Seus pedidos em andamento aparecem aqui.' : 'Pedidos finalizados aparecem aqui.'}</div>`}` };
+  }
+  telaPedido(t) {
+    const p = PED(t.id), v = V(p.vid), info = pagInfo(p); const etapas = [['pendente', 'Enviado', 'send'], ['aceito', 'Aceito', 'check'], ['em_preparo', 'Em preparo', 'flame'], ['pronto', 'Pronto', 'bag'], ['retirado', 'Retirado', 'check']];
+    const ord = ['pendente', 'aceito', 'em_preparo', 'pronto', 'retirado']; const idx = ord.indexOf(p.status); const cores = { pendente: ['var(--avisoFraco)', 'var(--aviso)'], aceito: ['var(--infoFraco)', 'var(--info)'], em_preparo: ['var(--marcaFraca)', 'var(--marcaEscura)'], pronto: ['var(--okFraco)', 'var(--ok)'], retirado: ['#E8E2DA', 'var(--tintaMedia)'], cancelado: ['var(--erroFraco)', 'var(--erro)'], recusado: ['var(--erroFraco)', 'var(--erro)'] }[p.status];
+    return { titulo: 'Meu pedido', corpo: `<div class="ban" style="background:${cores[0]};color:${cores[1]}"><small>#${p.cod}</small><b>${p.status === 'pendente' ? 'Aguardando confirmacao' : STATUS_ROT[p.status]}</b><span style="color:var(--tintaMedia)">${esc(v.nome)}</span></div>
+      ${idx >= 0 ? `<div class="tl">${etapas.map(([k, r, ic], i) => `<div class="${i <= idx ? 'ok' : ''}"><i>${I(ic, 'p')}</i>${r}</div>`).join('')}</div>` : ''}
+      <div class="cartao"><div class="eti" style="margin-top:0">Retirada</div><div class="kv"><span>${I('calendar', 'p')}Dia</span><span>${dataExtenso(p.data)}</span></div><div class="kv"><span>${I('clock', 'p')}Horario</span><span>${p.hora}</span></div><div class="kv"><span>${I('pin', 'p')}Onde</span><span>${esc(v.ref)}</span></div><div class="kv"><span>${I('wallet', 'p')}Pagamento</span><span>${p.tipo === 'pix' ? 'Pix' : 'Presencial na retirada'}</span></div></div>
+      <div class="cartao"><div class="linha"><div class="eti fx" style="margin:0">Pagamento</div><span class="chip c-${info.cor}">${info.rot}</span></div>
+        <div class="corpo-t" style="font-size:13.5px;margin:8px 0">${p.pag === 'pago' ? 'O vendedor ja confirmou o recebimento deste pedido.' : p.tipo === 'pix' ? 'Pague pelo QR Code ou pela chave e envie o comprovante na conversa. O vendedor confirma assim que o dinheiro cair na conta dele.' : 'Voce paga em dinheiro na hora da retirada.'}</div>
+        ${p.tipo === 'pix' && p.pag !== 'pago' && ativo(p) ? `<button class="btn" data-a="pix" data-v="${p.id}">${I('qr', 'p')} Ver QR Code / chave Pix</button>` : ''}<button class="btn contorno" data-a="chat" data-v="${p.id}">${I('chat', 'p')} Conversar com o vendedor</button></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Itens</div>${p.itens.map(([n, pr, q]) => `<div class="item"><span class="q">${q}x</span><span class="fx">${esc(n)}</span><span>${moeda(pr * q)}</span></div>`).join('')}<div class="tot"><span>Total</span><span>${moeda(p.total)}</span></div></div>
+      ${p.obs ? `<div class="cartao" style="background:var(--avisoFraco)"><div class="eti" style="margin-top:0">Observacao</div>${esc(p.obs)}</div>` : ''}
+      ${p.status === 'retirado' && !p.aval ? `<button class="btn" data-a="avaliar" data-v="${p.id}">${I('star', 'p')} Avaliar o vendedor</button>` : ''}${p.aval ? `<div class="cartao"><div class="linha"><b>Sua avaliacao</b><span class="est">${estrelas(p.aval.nota)}</span></div>${p.aval.txt ? esc(p.aval.txt) : ''}</div>` : ''}
+      ${['pendente', 'aceito'].includes(p.status) ? `<button class="btn perigo" data-a="cancelarC" data-v="${p.id}">${I('x', 'p')} Cancelar pedido</button>` : ''}<div class="peq" style="text-align:center;margin-top:10px">Pedido feito em ${p.criado.split('-').reverse().join('/')}</div>` };
+  }
+  telaPix(t) {
+    const p = PED(t.id), v = V(p.vid); const chave = Pix.normalizar(v.pix.chave, v.pix.tipo); const code = Pix.payload(chave, v.pix.nome || v.nome, 'IPAUSSU', p.total, p.cod);
+    const info = pagInfo(p);
+    return { titulo: 'Pagar com Pix', corpo: `<div style="text-align:center"><div class="eti" style="margin:6px 0 2px">Pedido #${p.cod}</div><div style="font-size:34px;font-weight:900;letter-spacing:-1px">${moeda(p.total)}</div><span class="chip c-${info.cor}" style="margin:6px 0 12px">${I('clock', 'p')} ${info.rot}</span></div>
+      <div class="seg"><button class="${this.pixAba === 'qr' ? 'on' : ''}" data-a="pixAba" data-v="qr">${I('qr', 'p')} QR Code</button><button class="${this.pixAba === 'chave' ? 'on' : ''}" data-a="pixAba" data-v="chave">${I('key', 'p')} Chave Pix</button></div>
+      <div class="pixbox">${this.pixAba === 'qr' ? `<div class="qr">${qrSvg(code)}</div><div class="peq" style="text-align:center;margin-bottom:10px">Abra o app do seu banco, escolha Pix, aponte a camera para o codigo e confira o valor.</div><button class="btn suave" data-a="copiar" data-v="${code}">${I('copy', 'p')} Copiar codigo copia e cola</button>`
+        : `<div class="eti" style="margin-top:0">Chave Pix do vendedor</div><div class="chave"><span>${esc(chave)}</span><span style="cursor:pointer;color:var(--marcaEscura)" data-a="copiar" data-v="${esc(chave)}">${I('copy', 'p')}</span></div><div class="kv"><span>Recebedor</span><span style="text-align:right">${esc(v.pix.nome)}</span></div><div class="kv"><span>Valor</span><span style="text-align:right;color:var(--marcaEscura)">${moeda(p.total)}</span></div><div class="peq" style="text-align:center">Digite a chave no app do banco e confira se o nome do recebedor bate antes de enviar.</div>`}</div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Como funciona</div><div class="pass"><i>1</i><span>Pague pelo QR Code ou pela chave, do jeito que preferir.</span></div><div class="pass"><i>2</i><span>Tire print do comprovante e envie na conversa com o vendedor.</span></div><div class="pass"><i>3</i><span>O vendedor confere na conta dele e libera o pedido.</span></div></div>
+      <div class="aviso">${I('info', 'p')}<span>O pagamento acontece direto entre voce e o vendedor, pelo app do seu banco. O RECREAT nao recebe nem guarda o seu dinheiro.</span></div>
+      ${p.pag === 'pago' ? '' : `<button class="btn" data-a="pixComp" data-v="${p.id}" style="margin-top:14px">${I('image', 'p')} Enviar comprovante</button>`}` };
+  }
+  telaChat(t) {
+    const p = PED(t.id), v = V(p.vid); const msgs = DB.mensagens.filter((m) => m.pid === p.id); const info = pagInfo(p);
+    return { titulo: this.modo === 'vender' ? U(p.cid).nome : v.nome, chat: true,
+      corpo: `<div class="sel" style="justify-content:space-between;margin:-14px -16px 12px;border-radius:0">${I('receipt', 'p')}<span class="fx">Pedido #${p.cod} - ${moeda(p.total)}</span>${p.tipo === 'pix' ? `<span style="font-size:11.5px">${p.pag === 'pago' ? 'Pix confirmado' : 'Pix pendente'}</span>` : ''}</div>
+      <div class="chat">${msgs.length ? msgs.map((m) => { const meu = m.de === this.uid; return `<div class="bal ${meu ? 'meu' : 'dele'}">${meu ? '' : `<span class="au">${esc(U(m.de).nome)}</span>`}${m.comp ? `<div style="font-weight:700">Comprovante de pagamento</div><div class="comp"><b>✔ Pix realizado</b>${moeda(p.total)}<br>Para: ${esc(v.pix?.nome || v.nome)}<br><span class="peq">${p.cod} - ${hojeISO().split('-').reverse().join('/')}</span></div>` : esc(m.txt)}<small>${m.hora}</small></div>`; }).join('') : '<div class="vazio"><b>Sem mensagens</b>Use esta conversa para combinar detalhes e enviar o comprovante do Pix.</div>'}</div>`,
+      rodape: `<div class="msgbar"><button class="anx" data-a="comprovante">${I('image', 'g')}</button><input data-in="msg" data-enter="enviarMsg" placeholder="Escreva uma mensagem" value="${esc(this.txt.msg || '')}"><button class="env" data-a="enviarMsg">${I('send', 'p')}</button></div>` };
+  }
+  telaAvaliar(t) {
+    const p = PED(t.id);
+    return { titulo: 'Avaliar', corpo: `<div class="tit" style="font-size:22px">Como foi o pedido?</div><div class="sub">${esc(V(p.vid).nome)} - #${p.cod}</div>
+      <div style="display:flex;gap:6px;justify-content:center;margin:20px 0">${[1, 2, 3, 4, 5].map((n) => `<span data-a="nota" data-v="${n}" style="font-size:42px;cursor:pointer;color:${n <= t.nota ? '#E8A317' : 'var(--contornoForte)'}">${n <= t.nota ? '★' : '☆'}</span>`).join('')}</div>
+      <div class="rot">Comentario (opcional)</div><textarea class="in" data-in="coment" placeholder="Conte como foi">${esc(this.txt.coment || '')}</textarea><button class="btn" data-a="enviarAval" style="margin-top:14px">Enviar avaliacao</button>` };
+  }
+  telaPerfil() {
+    const u = this.user, meus = DB.pedidos.filter((p) => p.cid === u.id); const pt = this.ponto;
+    return { corpo: `<div style="text-align:center;margin:6px 0 14px"><div class="avatar g" style="margin:0 auto 8px">${iniciais(u.nome)}</div><div style="font-size:20px;font-weight:800">${esc(u.nome)}</div><div class="peq">${esc(u.email)}</div><span class="chip c-fraco" style="margin-top:6px">${I('user', 'p')} ${pt ? 'Cliente e vendedor' : 'Cliente'}</span></div>
+      <div class="cartao"><div style="display:flex;text-align:center"><div class="fx"><b style="font-size:22px">${meus.length}</b><div class="peq" style="font-size:10px;letter-spacing:1px">PEDIDOS</div></div><div class="fx"><b style="font-size:22px">${meus.filter((p) => p.status === 'retirado').length}</b><div class="peq" style="font-size:10px;letter-spacing:1px">RETIRADOS</div></div></div></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Meus dados</div><div class="kv"><span>${I('phone', 'p')}Telefone</span><span>${esc(u.tel)}</span></div><div class="kv"><span>${I('calendar', 'p')}Cliente desde</span><span>${u.desde}</span></div></div>
+      <div class="cartao" style="padding:4px 14px"><div class="eti" style="margin:10px 0 4px">Atalhos</div>
+        ${[['pedidos', 'receipt', 'Meus pedidos'], ['mapa', 'map', 'Mapa dos pontos'], ['cfg', 'gear', 'Configuracoes']].map(([k, ic, r]) => `<div class="linha" style="padding:11px 0;border-top:1px solid var(--contorno);cursor:pointer" data-a="${k === 'cfg' ? 'ir' : 'aba'}" data-v="${k === 'cfg' ? 'configuracoes' : k}">${I(ic)}<b class="fx">${r}</b>${I('chev', 'p')}</div>`).join('')}</div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Vender no RECREAT</div><div class="corpo-t" style="font-size:13px">${pt ? 'Seu ponto de venda esta ativo. Voce continua comprando normalmente.' : 'Tambem quer vender os seus salgados? Abra o seu ponto na mesma conta e continue comprando normalmente.'}</div>
+        ${pt ? `<button class="btn" data-a="modoVender">${I('store', 'p')} Ir para o modo vendedor</button>` : `<button class="btn" data-a="abrirPonto">${I('store', 'p')} Abrir meu ponto de venda</button>`}</div>
+      <button class="btn plano" data-a="sair">${I('logout', 'p')} Sair</button>` };
+  }
+  telaAbrirPonto() {
+    return { titulo: 'Abrir meu ponto', corpo: `<div class="tit" style="font-size:22px">Seu ponto de venda</div><div class="sub">A mesma conta compra e vende.</div>
+      <div class="rot">Nome do ponto</div><input class="in" data-in="anome" placeholder="Ex.: Salgados do Joao" value="${esc(this.txt.anome || '')}">
+      <div class="rot">Descricao</div><input class="in" data-in="adesc" placeholder="O que voce vende" value="${esc(this.txt.adesc || '')}">
+      <div class="rot">Horario</div><input class="in" data-in="ahor" placeholder="Seg a Sex, 09h as 16h" value="${esc(this.txt.ahor || '')}">
+      <div class="rot">Onde voce fica</div><input class="in" data-in="aref" placeholder="Ex.: Patio central" value="${esc(this.txt.aref || '')}">
+      <button class="btn" data-a="criarPonto" style="margin-top:16px">Salvar e abrir ponto</button>` };
+  }
+  /* ---------- vendedor ---------- */
+  telaPainel() {
+    const v = this.ponto, mine = DB.pedidos.filter((p) => p.vid === v.id); const hoje = mine.filter((p) => p.data === hojeISO() && !['cancelado', 'recusado'].includes(p.status));
+    const pend = mine.filter((p) => p.status === 'pendente'), and = mine.filter((p) => ['aceito', 'em_preparo', 'pronto'].includes(p.status)); const n = notaDe(v.id);
+    return { corpo: `<div class="eti" style="margin:0">Painel do vendedor</div><div class="tit">${esc(v.nome)}</div>
+      <div style="margin:8px 0 14px"><span class="chip ${v.aberto ? 'c-ok' : 'c-fraco'}">● ${v.aberto ? 'Aceitando pedidos' : 'Pedidos pausados'}</span> <u style="color:var(--marcaEscura);cursor:pointer;font-size:13px;font-weight:700" data-a="pausar">alterar</u></div>
+      <div class="grade"><div class="stat dest">${I('receipt', 'g')}<b>${hoje.length}</b><small>Pedidos hoje</small></div><div class="stat">${I('wallet', 'g')}<b>${moeda(hoje.reduce((s, p) => s + p.total, 0))}</b><small>Previsto hoje</small></div>
+      <div class="stat">${I('clock', 'g')}<b>${pend.length}</b><small>Aguardando</small></div><div class="stat">${I('flame', 'g')}<b>${and.length}</b><small>Em andamento</small></div></div>
+      <div class="cartao clic" style="margin-top:12px" data-a="ir" data-v="avaliacoesV"><div class="eti" style="margin:0 0 4px">Sua nota</div><div class="linha"><b style="font-size:24px">${n.media.toFixed(1).replace('.', ',')}</b><span class="est fx">${estrelas(n.media)}</span>${I('chev', 'p')}</div><div class="peq">${n.total} avaliacoes recebidas</div></div>
+      <div class="grade" style="grid-template-columns:repeat(3,1fr)"><button class="btn suave sm" style="flex-direction:column;height:64px;width:100%" data-a="novoProd">${I('plus')}Novo produto</button><button class="btn suave sm" style="flex-direction:column;height:64px;width:100%" data-a="aba" data-v="cardapio">${I('utensils')}Cardapio</button><button class="btn suave sm" style="flex-direction:column;height:64px;width:100%" data-a="aba" data-v="pedidosV">${I('calendar')}Agenda</button></div>
+      <div class="eti">Pedidos aguardando resposta</div>${pend.map((p) => this.cartaoPedido(p, true)).join('') || `<div class="aviso" style="background:var(--okFraco);color:var(--ok)">${I('check', 'p')}<span>Tudo em dia. Nenhum pedido esperando.</span></div>`}` };
+  }
+  telaCardapio() {
+    const lista = DB.produtos.filter((p) => p.vid === this.ponto.id);
+    return { corpo: `<div class="cart-t"><div><div class="tit">Cardapio</div><div class="sub">${lista.length} produtos - ${lista.filter((p) => p.disp).length} disponiveis</div></div><button class="mais" data-a="novoProd">${I('plus', 'g')}</button></div>
+      ${lista.map((p) => `<div class="cartao" style="opacity:${p.disp ? 1 : .6}"><div class="prod"><div class="foto">${I('food', 'g')}</div><div class="fx"><b>${esc(p.nome)}</b><div class="preco">${moeda(p.preco)}</div><div class="peq">${CATEGORIAS[p.cat]}${p.disp ? '' : ' - pausado'}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><button class="mais" style="width:32px;height:32px;background:${p.disp ? 'var(--okFraco)' : 'var(--fundoAlt)'};color:${p.disp ? 'var(--ok)' : 'var(--tintaFraca)'}" data-a="dispo" data-v="${p.id}">${I('check', 'p')}</button><button class="mais" style="width:32px;height:32px;background:var(--marcaFraca);color:var(--marcaEscura)" data-a="editProd" data-v="${p.id}">${I('edit', 'p')}</button><button class="mais" style="width:32px;height:32px;background:var(--erroFraco);color:var(--erro)" data-a="excluir" data-v="${p.id}">${I('trash', 'p')}</button></div></div></div>`).join('')}` };
+  }
+  telaProdForm(t) {
+    return { titulo: t.id ? 'Editar produto' : 'Novo produto', corpo: `<div class="cartao" style="border-style:dashed;text-align:center;padding:30px 10px;color:var(--tintaFraca)">${I('image', 'g')}<div style="font-weight:700;color:var(--tinta);margin-top:6px">Adicionar foto</div><div class="peq">Opcional - JPG ou PNG ate 3 MB</div></div>
+      <div class="rot">Nome do produto</div><input class="in" data-in="pn" placeholder="Ex.: Coxinha de frango" value="${esc(this.txt.pn || '')}">
+      <div class="rot">Descricao</div><textarea class="in" data-in="pd" placeholder="Como e o recheio, tamanho...">${esc(this.txt.pd || '')}</textarea>
+      <div class="rot">Preco (R$)</div><input class="in" data-in="pp" placeholder="6,00" value="${esc(this.txt.pp || '')}">
+      <div class="rot">Categoria</div><div class="fil">${Object.entries(CATEGORIAS).map(([k, n]) => `<button class="${this.txt.pc === k ? 'on' : ''}" data-a="cat" data-v="${k}">${n}</button>`).join('')}</div>
+      <button class="btn" data-a="salvarProd" style="margin-top:14px">${I('check', 'p')} ${t.id ? 'Salvar produto' : 'Cadastrar produto'}</button>` };
+  }
+  telaPedidosV() {
+    const f = this.filtro.pv || 'novos'; const mine = DB.pedidos.filter((p) => p.vid === this.ponto.id).sort((a, b) => b.id - a.id);
+    const lista = mine.filter((p) => f === 'novos' ? p.status === 'pendente' : f === 'andamento' ? ['aceito', 'em_preparo', 'pronto'].includes(p.status) : !ativo(p));
+    return { corpo: `<div class="tit">Pedidos recebidos</div><div class="abasel"><button class="${f === 'novos' ? 'on' : ''}" data-a="abaPV" data-v="novos">Novos</button><button class="${f === 'andamento' ? 'on' : ''}" data-a="abaPV" data-v="andamento">Em andamento</button><button class="${f === 'fim' ? 'on' : ''}" data-a="abaPV" data-v="fim">Finalizados</button></div>
+      ${lista.map((p) => this.cartaoPedido(p, true)).join('') || `<div class="vazio"><div class="bol">${I('receipt', 'g')}</div><b>Nenhum pedido ${f === 'novos' ? 'novo' : 'aqui'}</b>Os pedidos dos clientes aparecem aqui assim que forem enviados.</div>`}` };
+  }
+  telaPedidoV(t) {
+    const p = PED(t.id), c = U(p.cid), info = pagInfo(p); const cores = { pendente: ['var(--avisoFraco)', 'var(--aviso)'], aceito: ['var(--infoFraco)', 'var(--info)'], em_preparo: ['var(--marcaFraca)', 'var(--marcaEscura)'], pronto: ['var(--okFraco)', 'var(--ok)'], retirado: ['#E8E2DA', 'var(--tintaMedia)'], cancelado: ['var(--erroFraco)', 'var(--erro)'], recusado: ['var(--erroFraco)', 'var(--erro)'] }[p.status];
+    const acoes = FLUXO[p.status] || [];
+    return { titulo: 'Pedido', corpo: `<div class="ban" style="background:${cores[0]};color:${cores[1]}"><small>#${p.cod}</small><b>${STATUS_ROT[p.status]}</b><span style="color:var(--tintaMedia)">${moeda(p.total)}</span></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Cliente</div><div class="kv"><span>${I('user', 'p')}Nome</span><span>${esc(c.nome)}</span></div><div class="kv"><span>${I('phone', 'p')}Telefone</span><span>${esc(c.tel)}</span></div><button class="btn suave" data-a="ligar">${I('phone', 'p')} Ligar para o cliente</button></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Agendamento</div><div class="kv"><span>${I('calendar', 'p')}Dia</span><span>${dataExtenso(p.data)}</span></div><div class="kv"><span>${I('clock', 'p')}Horario</span><span>${p.hora}</span></div><div class="kv"><span>${I('wallet', 'p')}Pagamento</span><span>${p.tipo === 'pix' ? 'Pix' : 'Presencial na retirada'}</span></div></div>
+      <div class="cartao"><div class="linha"><div class="eti fx" style="margin:0">Pagamento</div><span class="chip c-${info.cor}">${info.rot}</span></div>
+        <div class="corpo-t" style="font-size:13.5px;margin:8px 0">${p.pag === 'pago' ? 'Pagamento confirmado.' : p.tipo === 'pix' ? 'O cliente escolheu Pix. Confira na sua conta se o valor caiu e depois confirme aqui.' : 'O cliente vai pagar em dinheiro na hora da retirada.'}</div>
+        <button class="btn suave" data-a="chat" data-v="${p.id}">${I('chat', 'p')} Abrir conversa com o cliente</button>
+        ${p.pag === 'pago' ? `<button class="btn contorno" data-a="desfazer">Desfazer confirmacao</button>` : !['cancelado', 'recusado'].includes(p.status) ? `<button class="btn" data-a="pago">${I('check', 'p')} ${p.tipo === 'pix' ? 'Confirmar que o Pix caiu' : 'Marcar como pago'}</button>` : ''}</div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Itens para preparar</div>${p.itens.map(([n, pr, q]) => `<div class="item"><span class="q">${q}</span><span class="fx">${esc(n)}</span><span>${moeda(pr * q)}</span></div>`).join('')}<div class="tot"><span>Total a receber</span><span>${moeda(p.total)}</span></div></div>
+      ${p.obs ? `<div class="cartao" style="background:var(--avisoFraco)"><div class="eti" style="margin-top:0">Observacao do cliente</div>${esc(p.obs)}</div>` : ''}
+      ${acoes.length ? `<div class="eti">O que fazer agora</div>${acoes.map((s) => `<button class="btn ${['cancelado', 'recusado'].includes(s) ? 'perigo' : ''}" data-a="status" data-v="${s}">${I(ACAO_ROT[s][1], 'p')} ${ACAO_ROT[s][0]}</button>`).join('')}` : ''}` };
+  }
+  telaClientes() {
+    const mine = DB.pedidos.filter((p) => p.vid === this.ponto.id).sort((a, b) => b.id - a.id); const f = this.filtro.cli || 'todos';
+    const cnt = (c) => mine.filter((p) => !['cancelado', 'recusado'].includes(p.status) && pagInfo(p).cor === c).length; const aberto = mine.filter((p) => !['cancelado', 'recusado'].includes(p.status) && p.pag !== 'pago').reduce((s, p) => s + p.total, 0);
+    const lista = mine.filter((p) => f === 'todos' || pagInfo(p).cor === f);
+    return { corpo: `<div class="tit">Clientes</div><div class="sub">Quem comprou de voce e como cada um vai pagar</div>
+      <div class="grade" style="grid-template-columns:repeat(3,1fr)"><div class="stat" style="background:var(--infoFraco);color:var(--info)"><b>${cnt('azul')}</b><small>Na retirada</small></div><div class="stat" style="background:var(--avisoFraco);color:#8a5a00"><b>${cnt('amarelo')}</b><small>Pix pendente</small></div><div class="stat" style="background:var(--okFraco);color:var(--ok)"><b>${cnt('verde')}</b><small>Pagos</small></div></div>
+      <div class="aviso" style="background:var(--marcaFraca);color:var(--marcaEscura);font-weight:700">${I('wallet', 'p')}<span>Ainda a receber: ${moeda(aberto)}</span></div>
+      <div class="fil">${[['todos', 'Todos'], ['azul', 'Na retirada'], ['amarelo', 'Pix pendente'], ['verde', 'Pagos']].map(([k, r]) => `<button class="${f === k ? 'on' : ''}" data-a="filtroCli" data-v="${k}">${r}</button>`).join('')}</div>
+      ${lista.map((p) => { const i = pagInfo(p), c = U(p.cid); return `<div class="cartao clic listra ${i.cor}" data-a="pedido" data-v="${p.id}"><div class="linha"><div class="avatar m">${iniciais(c.nome)}</div><div class="fx"><b>${esc(c.nome)}</b><div class="peq">#${p.cod} - ${rotuloData(p.data)} as ${p.hora}</div><span class="chip c-${i.cor}" style="margin-top:4px">${i.rot}</span></div><div style="text-align:right"><b class="preco">${moeda(p.total)}</b><div class="peq">${STATUS_ROT[p.status].split(' ')[0]}</div></div></div></div>`; }).join('')}` };
+  }
+  telaMeuPonto() {
+    const v = this.ponto, n = notaDe(v.id); const val = (k, d) => esc(this.txt[k] ?? d ?? '');
+    return { corpo: `<div class="linha" style="margin-bottom:12px"><div class="avatar g">${iniciais(v.nome)}</div><div class="fx"><div class="tit" style="font-size:22px">${esc(v.nome)}</div><div><span class="est">${estrelas(n.media)}</span> <b>${n.media.toFixed(1).replace('.', ',')} (${n.total})</b></div><div class="peq">${esc(this.user.email)}</div></div></div>
+      <div class="cartao"><div class="linha"><div class="fx"><b>Aceitar novos pedidos</b><div class="peq" style="line-height:1.3">Desligue quando acabar o estoque. Seu ponto continua no mapa, mas ninguem consegue agendar.</div></div><button class="sw ${v.aberto ? 'on' : ''}" data-a="pausar"></button></div></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Dados do ponto</div><div class="rot">Nome do ponto</div><input class="in" data-in="pnome" value="${val('pnome', v.nome)}"><div class="rot">Descricao</div><textarea class="in" data-in="pdesc">${val('pdesc', v.desc)}</textarea><div class="rot">Horario de funcionamento</div><input class="in" data-in="phor" value="${val('phor', v.horario)}"><div class="rot">Ponto de referencia</div><input class="in" data-in="pref" value="${val('pref', v.ref)}"></div>
+      <div class="cartao"><div class="eti" style="margin-top:0">Receber por Pix</div><div class="linha"><b class="fx">Aceito Pix</b><button class="sw ${v.aceitaPix ? 'on' : ''}" data-a="swPix"></button></div><div class="linha" style="margin-top:10px"><b class="fx">Aceito pagamento na retirada</b><button class="sw ${v.aceitaRetirada ? 'on' : ''}" data-a="swRet"></button></div>
+        <div class="rot">Tipo da chave</div><select class="in" data-in="tipo">${['cpf', 'cnpj', 'email', 'telefone', 'aleatoria'].map((k) => `<option value="${k}" ${(this.txt.tipo ?? v.pix?.tipo) === k ? 'selected' : ''}>${k}</option>`).join('')}</select><div class="rot">Chave Pix</div><input class="in" data-in="chave" placeholder="Sua chave Pix" value="${val('chave', v.pix?.chave)}"><div class="rot">Nome que aparece no banco</div><input class="in" data-in="rec" value="${val('rec', v.pix?.nome)}"></div>
+      <button class="btn" data-a="salvarPonto">${I('check', 'p')} Salvar alteracoes</button>
+      <div class="cartao" style="padding:4px 14px;margin-top:12px"><div class="linha" style="padding:12px 0;cursor:pointer" data-a="ir" data-v="avaliacoesV">${I('star')}<b class="fx">Minhas avaliacoes</b>${I('chev', 'p')}</div></div>
+      <button class="btn suave" data-a="modoComprar">${I('bag', 'p')} Ir para o modo comprador</button><button class="btn plano" data-a="sair">${I('logout', 'p')} Sair</button>` };
+  }
+  telaAvalV() {
+    const v = this.ponto, n = notaDe(v.id); const lista = DB.pedidos.filter((p) => p.vid === v.id && p.aval);
+    return { titulo: 'Avaliacoes', corpo: `<div class="cartao" style="text-align:center"><div style="font-size:38px;font-weight:900">${n.media.toFixed(1).replace('.', ',')}</div><div class="est" style="font-size:20px">${estrelas(n.media)}</div><div class="peq">${n.total} avaliacoes</div></div>
+      ${lista.map((p) => `<div class="cartao"><div class="linha"><b class="fx">${esc(U(p.cid).nome)}</b><span class="est">${estrelas(p.aval.nota)}</span></div>${p.aval.txt ? `<div class="corpo-t" style="margin-top:6px">${esc(p.aval.txt)}</div>` : ''}</div>`).join('') || '<div class="vazio"><b>Nenhuma avaliacao ainda</b>Depois que os clientes retirarem os pedidos, eles podem avaliar o seu ponto.</div>'}` };
+  }
+}
+/* acoes extras que usam 'ir' e o botao do Pix */
+const _acao = Phone.prototype.acao;
+Phone.prototype.acao = function (a, v, el) {
+  if (a === 'ir') return this.ir(v);
+  if (a === 'pixComp') { const p = PED(+v); DB.mensagens.push({ id: ++DB.seq.msg, pid: p.id, de: this.uid, txt: '', comp: true, hora: hhmm() }); if (p.pag !== 'pago') p.pag = 'comprovante_enviado'; atualizarTodos(); return this.toast('Comprovante enviado ao vendedor.'); }
+  if (a === 'ligar') return this.toast('Ligando para o cliente... (demonstracao)');
+  return _acao.call(this, a, v, el);
+};
+
+/* ---------------- montagem da pagina ---------------- */
+let layout = 'dois';
+function montar() {
+  const palco = document.getElementById('palco'); palco.innerHTML = ''; PHONES.length = 0;
+  const cfg = [['cliente', 'Celular do cliente (Ana)', 1, 'comprar'], ['vendedor', 'Celular do vendedor (Carla)', 3, 'vender']].filter(([k]) => layout === 'dois' || (layout === 'cliente' && k === 'cliente') || (layout === 'vendedor' && k === 'vendedor'));
+  cfg.forEach(([k, tit, uid, modo]) => { const c = document.createElement('div'); c.className = 'cel'; c.innerHTML = `<h4>${tit}</h4><div class="tela"></div>`; palco.appendChild(c); const ph = new Phone(c.querySelector('.tela'), tit, uid, modo); PHONES.push(ph); });
+  PHONES.forEach((p) => p.render());
+  ajustar();
+}
+function ajustar() {
+  const palco = document.getElementById('palco'), area = document.getElementById('area'); palco.style.transform = 'none';
+  const w = palco.offsetWidth, h = palco.offsetHeight; const s = Math.min(1, (area.clientWidth - 20) / w, (area.clientHeight - 20) / h);
+  palco.style.transform = `translateX(-50%) scale(${s})`;
+}
+window.addEventListener('resize', ajustar);
+document.getElementById('rst').onclick = () => { semear(); montar(); };
+[['m2', 'dois'], ['m1', 'cliente'], ['m3', 'vendedor']].forEach(([id, l]) => document.getElementById(id).onclick = () => { layout = l; ['m2', 'm1', 'm3'].forEach((x) => document.getElementById(x).classList.toggle('on', x === id)); montar(); });
+setInterval(() => document.querySelectorAll('.sb span:first-child').forEach((s) => { s.textContent = hhmm(); }), 20000);
+semear(); montar();
+</script>
+</body>
+</html>

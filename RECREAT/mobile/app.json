@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "RECREAT",
+    "slug": "recreat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F2701E"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.etec.recreat",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "O RECREAT usa sua localizacao para mostrar os pontos de venda mais proximos.",
+        "NSPhotoLibraryUsageDescription": "O RECREAT usa suas fotos para ilustrar os produtos do cardapio.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.etec.recreat",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#F2701E"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O RECREAT usa suas fotos para ilustrar os produtos do cardapio."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "O RECREAT usa sua localizacao para mostrar os pontos de venda mais proximos."
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

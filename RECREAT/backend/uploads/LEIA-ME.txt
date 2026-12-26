@@ -1,0 +1,2 @@
+Esta pasta guarda as imagens enviadas pelo app.
+Nao apague as subpastas "produtos" e "perfis".

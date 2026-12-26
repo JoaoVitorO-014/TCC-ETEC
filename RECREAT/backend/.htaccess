@@ -1,0 +1,10 @@
+# Redireciona tudo que nao for arquivo/pasta real para o index.php
+RewriteEngine On
+
+# Permite que o cabecalho Authorization chegue ate o PHP (necessario para o token)
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
